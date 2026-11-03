@@ -15,16 +15,27 @@ public class StudentList {
     }
 
     private Node head;
+    private int size;
 
     public StudentList() {
         this.head = null;
+        this.size = 0;
     }
 
     // adds a new student to the end of the linked list
     public void addStudent(Student s) {
+        if (s == null) {
+            return;
+        }
+        // avoid adding duplicate student IDs
+        if (findStudent(s.studentId) != null) {
+            System.out.println("Student ID " + s.studentId + " is already in the list.");
+            return;
+        }
         Node newNode = new Node(s);
         if (head == null) {
             head = newNode;
+            size++;
             System.out.println("Added to list: " + s.name);
             return;
         }
@@ -33,6 +44,7 @@ public class StudentList {
             temp = temp.next;
         }
         temp.next = newNode;
+        size++;
         System.out.println("Added to list: " + s.name);
     }
 
@@ -47,6 +59,7 @@ public class StudentList {
         if (head.data.studentId == id) {
             System.out.println("Removed student: " + head.data.name + " (ID: " + id + ")");
             head = head.next;
+            size--;
             return true;
         }
 
@@ -62,7 +75,30 @@ public class StudentList {
 
         System.out.println("Removed student: " + current.next.data.name + " (ID: " + id + ")");
         current.next = current.next.next;
+        size--;
         return true;
+    }
+
+    // returns number of students in the list
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
+    }
+
+    // helper to copy list into a plain array (used for sorting later)
+    public Student[] toArray() {
+        Student[] result = new Student[size];
+        Node current = head;
+        int idx = 0;
+        while (current != null) {
+            result[idx] = current.data;
+            idx++;
+            current = current.next;
+        }
+        return result;
     }
 
     // searches for a student by ID and returns the Student object
