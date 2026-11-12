@@ -31,4 +31,31 @@ public class UniversitySystem {
     public Student findStudent(int studentId) {
         return studentList.findStudent(studentId);
     }
+
+    // dequeues the next request and checks if the student exists in the system
+    public RegistrationRequest processRegistrationRequest() {
+        RegistrationRequest req = registrationQueue.dequeue();
+        if (req == null) {
+            return null;
+        }
+
+        Student student = studentList.findStudent(req.studentId);
+        if (student != null) {
+            System.out.println("Approved registration -> " + student.name + " (ID: " + student.studentId
+                    + ") enrolled in " + req.courseCode);
+        } else {
+            System.out.println("Rejected registration -> Student ID " + req.studentId
+                    + " not found in Snezhnaya Academy records.");
+        }
+        return req;
+    }
+
+    // prints current state of all three data structures
+    public void printSystemState() {
+        System.out.println("\n================ SYSTEM STATE ================");
+        studentList.printList();
+        registrationQueue.printQueue();
+        dropStack.printStack();
+        System.out.println("==============================================");
+    }
 }
