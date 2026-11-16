@@ -14,16 +14,32 @@ public class UniversitySystem {
 
     // registers a new student into the academy list
     public void addStudent(Student student) {
+        if (student == null) {
+            System.out.println("Cannot add null student.");
+            return;
+        }
         studentList.addStudent(student);
+    }
+
+    public boolean removeStudent(int studentId) {
+        return studentList.removeStudent(studentId);
     }
 
     // puts a new course registration request into the waiting queue
     public void addRegistrationRequest(RegistrationRequest request) {
+        if (request == null) {
+            System.out.println("Cannot enqueue null request.");
+            return;
+        }
         registrationQueue.enqueue(request);
     }
 
     // pushes a dropped course record onto the drop stack
     public void addDropRecord(DropRecord record) {
+        if (record == null) {
+            System.out.println("Cannot push null drop record.");
+            return;
+        }
         dropStack.push(record);
     }
 
@@ -32,19 +48,24 @@ public class UniversitySystem {
         return studentList.findStudent(studentId);
     }
 
+    public int getPendingRequestCount() {
+        return registrationQueue.size();
+    }
+
     // dequeues the next request and checks if the student exists in the system
     public RegistrationRequest processRegistrationRequest() {
         RegistrationRequest req = registrationQueue.dequeue();
         if (req == null) {
+            System.out.println("No pending registration requests to process.");
             return null;
         }
 
         Student student = studentList.findStudent(req.studentId);
         if (student != null) {
-            System.out.println("Approved registration -> " + student.name + " (ID: " + student.studentId
+            System.out.println("  -> APPROVED: " + student.name + " (ID: " + student.studentId
                     + ") enrolled in " + req.courseCode);
         } else {
-            System.out.println("Rejected registration -> Student ID " + req.studentId
+            System.out.println("  -> REJECTED: Student ID " + req.studentId
                     + " not found in Snezhnaya Academy records.");
         }
         return req;
@@ -52,10 +73,12 @@ public class UniversitySystem {
 
     // prints current state of all three data structures
     public void printSystemState() {
-        System.out.println("\n================ SYSTEM STATE ================");
+        System.out.println("\n========= SNEZHNAYA ACADEMY SYSTEM STATE =========");
         studentList.printList();
+        System.out.println();
         registrationQueue.printQueue();
+        System.out.println();
         dropStack.printStack();
-        System.out.println("==============================================");
+        System.out.println("==================================================");
     }
 }
