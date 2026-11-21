@@ -101,6 +101,72 @@ public class StudentList {
         return result;
     }
 
+    // returns a new array of students sorted by gpa (highest first) using merge sort
+    public Student[] getSortedByGpa() {
+        Student[] arr = toArray();
+        if (arr.length <= 1) {
+            return arr;
+        }
+        mergeSort(arr, 0, arr.length - 1);
+        return arr;
+    }
+
+    // recursive merge sort without using Arrays.sort or Collections.sort
+    private void mergeSort(Student[] arr, int left, int right) {
+        if (left >= right) {
+            return;
+        }
+        int mid = left + (right - left) / 2;
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+
+    // merges two sorted halves in descending gpa order
+    private void merge(Student[] arr, int left, int mid, int right) {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        Student[] leftArr = new Student[n1];
+        Student[] rightArr = new Student[n2];
+
+        for (int i = 0; i < n1; i++) {
+            leftArr[i] = arr[left + i];
+        }
+        for (int j = 0; j < n2; j++) {
+            rightArr[j] = arr[mid + 1 + j];
+        }
+
+        int i = 0;
+        int j = 0;
+        int k = left;
+
+        while (i < n1 && j < n2) {
+            // higher gpa comes first; if tied, lower id comes first
+            if (leftArr[i].gpa > rightArr[j].gpa
+                    || (leftArr[i].gpa == rightArr[j].gpa && leftArr[i].studentId < rightArr[j].studentId)) {
+                arr[k] = leftArr[i];
+                i++;
+            } else {
+                arr[k] = rightArr[j];
+                j++;
+            }
+            k++;
+        }
+
+        while (i < n1) {
+            arr[k] = leftArr[i];
+            i++;
+            k++;
+        }
+
+        while (j < n2) {
+            arr[k] = rightArr[j];
+            j++;
+            k++;
+        }
+    }
+
     // searches for a student by ID and returns the Student object
     public Student findStudent(int id) {
         Node current = head;
