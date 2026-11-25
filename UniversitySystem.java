@@ -81,4 +81,23 @@ public class UniversitySystem {
         dropStack.printStack();
         System.out.println("==================================================");
     }
+
+    // returns students sorted by gpa from highest to lowest
+    public Student[] getSortedStudentsByGpa() {
+        return studentList.getSortedByGpa();
+    }
+
+    // prints students ranked by gpa using our custom merge sort
+    public void printStudentsSortedByGpa() {
+        Student[] sorted = studentList.getSortedByGpa();
+        if (sorted.length == 0) {
+            System.out.println("No students to sort.");
+            return;
+        }
+        System.out.println("--- Students Sorted by GPA (Highest to Lowest) ---");
+        for (int i = 0; i < sorted.length; i++) {
+            System.out.println((i + 1) + ". " + sorted[i]);
+        }
+        System.out.println("--------------------------------------------------");
+    }
 }
