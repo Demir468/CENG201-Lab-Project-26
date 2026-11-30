@@ -66,5 +66,24 @@ public class Main {
 
         System.out.println("\nRemaining DropStack after popping 2 records:");
         dropStack.printStack();
+
+        // ---------------------------------------------------------
+        System.out.println("\n=== TASK 4: INTEGRATED UNIVERSITY REGISTRATION SYSTEM ===");
+        UniversitySystem academy = new UniversitySystem();
+
+        // adding 10 Fatui Harbinger students to the integrated system
+        academy.addStudent(new Student(101, "Il Capitano", "Combat & Vanguard Division", 3.98, 140));
+        academy.addStudent(new Student(102, "Il Dottore", "Bio-Alchemy & Heresy", 3.92, 135));
+        academy.addStudent(new Student(103, "Columbina", "Damselette Choir Studies", 3.85, 110));
+        academy.addStudent(new Student(104, "Arlecchino", "House of the Hearth Intel", 3.88, 125));
+        academy.addStudent(new Student(105, "Pulcinella", "Snezhnaya Civic Strategy", 3.74, 130));
+        academy.addStudent(new Student(106, "Scaramouche", "Inazuma Puppetry & Mech", 3.45, 95));
+        academy.addStudent(new Student(107, "Sandrone", "Ruin Automaton Engineering", 3.81, 118));
+        academy.addStudent(new Student(108, "La Signora", "Crimson Flame Diplomacy", 3.69, 122));
+        academy.addStudent(new Student(109, "Pantalone", "Northland Bank Economics", 3.95, 138));
+        academy.addStudent(new Student(111, "Tartaglia", "Abyssal Combat Tactics", 3.52, 102));
+
+        // todo: add registration requests, drop records and processing tests next
+        academy.printSystemState();
     }
 }
