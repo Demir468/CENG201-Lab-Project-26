@@ -83,7 +83,21 @@ public class Main {
         academy.addStudent(new Student(109, "Pantalone", "Northland Bank Economics", 3.95, 138));
         academy.addStudent(new Student(111, "Tartaglia", "Abyssal Combat Tactics", 3.52, 102));
 
-        // todo: add registration requests, drop records and processing tests next
+        // adding 5 course registration requests
+        System.out.println("\nAdding 5 course registration requests...");
+        long sysTime = 1733300000L;
+        academy.addRegistrationRequest(new RegistrationRequest(101, "FATUI-101: Delusion Mastery", sysTime + 15));
+        academy.addRegistrationRequest(new RegistrationRequest(104, "HEARTH-104: Covert Espionage", sysTime + 30));
+        academy.addRegistrationRequest(new RegistrationRequest(107, "MECH-210: Ruin Guard Engineering", sysTime + 45));
+        academy.addRegistrationRequest(new RegistrationRequest(109, "ECON-401: Northland Bank Finance", sysTime + 60));
+        academy.addRegistrationRequest(new RegistrationRequest(111, "COMBAT-109: Foul Legacy Tactics", sysTime + 75));
+
+        // adding 2 course drop records
+        System.out.println("\nAdding 2 course drop records...");
+        academy.addDropRecord(new DropRecord(106, "SNEZ-305: Cryo Archon Diplomacy", sysTime + 120));
+        academy.addDropRecord(new DropRecord(108, "ABYSS-202: Irminsul Data Mining", sysTime + 150));
+
+        // todo: process 4 requests and print sorted gpa list next
         academy.printSystemState();
     }
 }
