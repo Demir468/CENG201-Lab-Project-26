@@ -97,7 +97,17 @@ public class Main {
         academy.addDropRecord(new DropRecord(106, "SNEZ-305: Cryo Archon Diplomacy", sysTime + 120));
         academy.addDropRecord(new DropRecord(108, "ABYSS-202: Irminsul Data Mining", sysTime + 150));
 
-        // todo: process 4 requests and print sorted gpa list next
+        // processing 4 registration requests in FIFO order
+        System.out.println("\nProcessing 4 registration requests...");
+        for (int i = 0; i < 4; i++) {
+            academy.processRegistrationRequest();
+        }
+
+        // display final integrated system state
         academy.printSystemState();
+
+        // display students sorted by gpa (custom merge sort)
+        System.out.println();
+        academy.printStudentsSortedByGpa();
     }
 }
