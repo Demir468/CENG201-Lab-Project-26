@@ -14,9 +14,11 @@ public class DropStack {
     }
 
     private Node top;
+    private int count;
 
     public DropStack() {
         this.top = null;
+        this.count = 0;
     }
 
     // pushes a new drop record onto the top of the stack
@@ -24,6 +26,7 @@ public class DropStack {
         Node newNode = new Node(record);
         newNode.next = top;
         top = newNode;
+        count++;
         System.out.println("Pushed to DropStack: Student " + record.studentId + " dropped " + record.courseCode);
     }
 
@@ -35,6 +38,7 @@ public class DropStack {
         }
         DropRecord removed = top.data;
         top = top.next;
+        count--;
         System.out.println("Popped from DropStack: " + removed);
         return removed;
     }
@@ -46,6 +50,27 @@ public class DropStack {
             return null;
         }
         return top.data;
+    }
+
+    public int size() {
+        return count;
+    }
+
+    public boolean isEmpty() {
+        return top == null;
+    }
+
+    // helper to read stack contents into a plain array (top to bottom)
+    public DropRecord[] toArray() {
+        DropRecord[] arr = new DropRecord[count];
+        Node temp = top;
+        int idx = 0;
+        while (temp != null) {
+            arr[idx] = temp.data;
+            idx++;
+            temp = temp.next;
+        }
+        return arr;
     }
 
     // prints all records from top (most recent) to bottom

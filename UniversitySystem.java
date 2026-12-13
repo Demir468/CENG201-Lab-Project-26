@@ -48,8 +48,29 @@ public class UniversitySystem {
         return studentList.findStudent(studentId);
     }
 
+    public int getStudentCount() {
+        return studentList.getSize();
+    }
+
     public int getPendingRequestCount() {
         return registrationQueue.size();
+    }
+
+    public int getDropRecordCount() {
+        return dropStack.size();
+    }
+
+    // array getters for gui tables (built from custom nodes, no java.util)
+    public Student[] getAllStudents() {
+        return studentList.toArray();
+    }
+
+    public RegistrationRequest[] getPendingRequests() {
+        return registrationQueue.toArray();
+    }
+
+    public DropRecord[] getDropRecords() {
+        return dropStack.toArray();
     }
 
     // dequeues the next request and checks if the student exists in the system

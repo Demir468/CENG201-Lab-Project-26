@@ -58,6 +58,23 @@ public class RegistrationQueue {
         return count;
     }
 
+    public boolean isEmpty() {
+        return front == null;
+    }
+
+    // copies current queue elements into an array without using java.util
+    public RegistrationRequest[] toArray() {
+        RegistrationRequest[] arr = new RegistrationRequest[count];
+        Node temp = front;
+        int idx = 0;
+        while (temp != null) {
+            arr[idx] = temp.data;
+            idx++;
+            temp = temp.next;
+        }
+        return arr;
+    }
+
     // prints all waiting requests from front to rear
     public void printQueue() {
         if (front == null) {
